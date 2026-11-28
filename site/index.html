@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ef">
+  <meta name="description" content="議流是一個多 AI 圓桌討論網站。設定問題，邀請策略師、挑戰者、研究員與整理師輪流交流，整理方向與下一步。">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="議流 AI 圓桌">
+  <meta property="og:title" content="議流 — 多 AI 圓桌討論">
+  <meta property="og:description" content="讓多位 AI 從策略、風險、證據與行動等角度輪流討論，幫你把問題想清楚。">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://310182-sketch.github.io/yiliu-ai-roundtable/">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"議流 AI 圓桌","description":"讓多位 AI 從策略、風險、證據與行動等角度輪流討論。","applicationCategory":"ProductivityApplication","operatingSystem":"Web","inLanguage":"zh-Hant"}
+  </script>
+  <title>議流 — 多 AI 圓桌討論</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202722;
+      --muted: #788078;
+      --line: #e7e9e2;
+      --paper: #ffffff;
+      --canvas: #f4f5f0;
+      --green: #315c48;
+      --green-dark: #244735;
+      --green-soft: #edf4ee;
+      --amber: #e3a34b;
+      --shadow: 0 12px 38px rgba(32, 39, 34, .055);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid rgba(81, 139, 104, .28); outline-offset: 2px; }
+
+    .topbar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 76px);
+      background: rgba(255,255,255,.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 11px; color: white; background: var(--green);
+      box-shadow: 0 5px 12px rgba(49, 92, 72, .2);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand-name { font-size: 17px; font-weight: 760; letter-spacing: -.04em; }
+    .brand-sub { color: #929990; font-size: 9px; letter-spacing: .15em; margin-left: 7px; font-weight: 650; }
+    .top-meta { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 12px; }
+    .top-link { display: inline-flex; align-items: center; gap: 7px; }
+    .status-dot { width: 7px; height: 7px; background: #69a47d; border-radius: 50%; box-shadow: 0 0 0 3px #e9f3eb; }
+    .avatar-stack { display: flex; align-items: center; padding-left: 6px; }
+    .avatar-stack span { width: 25px; height: 25px; margin-left: -6px; display: grid; place-items: center; border: 2px solid white; border-radius: 50%; font-size: 10px; font-weight: 750; }
+
+    .page { width: min(1420px, calc(100% - 48px)); margin: 0 auto; padding: 35px 0 44px; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: #748077; font-size: 11px; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; }
+    .eyebrow .slash { color: #c2c9bf; }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin: 15px 0 27px; }
+    .hero h1 { margin: 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.055em; line-height: 1.2; font-weight: 740; }
+    .hero p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .session-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 8px 11px; border: 1px solid #e2e6dc; border-radius: 10px; background: #fbfcf8; color: #6e796f; font-size: 11px; }
+    .session-meta strong { color: var(--green); font-weight: 700; }
+    .demo-pill { display: inline-flex; align-items: center; gap: 6px; margin-left: 7px; padding: 3px 7px; color: #8f672b; background: #fbf3e6; border-radius: 99px; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+    .demo-pill i { width: 5px; height: 5px; background: #dca449; border-radius: 50%; }
+
+    .workspace { display: grid; grid-template-columns: 276px minmax(420px, 1fr) 262px; gap: 16px; align-items: stretch; }
+    .panel { background: var(--paper); border: 1px solid #e8eae4; border-radius: 15px; box-shadow: var(--shadow); }
+    .setup, .insights { padding: 20px 18px; }
+    .panel-kicker { color: #a0a79f; font-size: 10px; letter-spacing: .13em; font-weight: 750; }
+    .panel-title-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 17px; }
+    .panel-title { margin: 0; font-size: 15px; font-weight: 730; letter-spacing: -.025em; }
+    .step-badge { color: #8d998f; font-size: 10px; }
+    .field-label { display: block; margin: 0 0 7px; color: #5f6a61; font-size: 11px; font-weight: 700; }
+    .topic-box { width: 100%; min-height: 91px; padding: 11px 12px; resize: vertical; border: 1px solid #e4e8df; border-radius: 10px; background: #fbfcf9; color: var(--ink); font-size: 12px; line-height: 1.6; }
+    .topic-box::placeholder { color: #abb2aa; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .suggestion { border: 1px solid #e7ebe4; border-radius: 99px; background: white; color: #788178; padding: 5px 8px; font-size: 10px; transition: .18s ease; }
+    .suggestion:hover { color: var(--green); border-color: #b9cdbd; background: #f5f9f4; }
+    .divider { height: 1px; margin: 18px 0 15px; background: #edf0eb; }
+    .roster-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .roster-heading .field-label { margin: 0; }
+    .roster-heading span { color: #a0a79f; font-size: 10px; }
+    .agent-option { display: flex; gap: 10px; align-items: center; padding: 9px 7px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; transition: .18s ease; }
+    .agent-option:hover { background: #f8faf6; }
+    .agent-option.off { opacity: .43; }
+    .agent-option input { appearance: none; width: 15px; height: 15px; margin: 0 0 0 auto; flex: 0 0 15px; border: 1.5px solid #cbd2c9; border-radius: 5px; background: white; cursor: pointer; }
+    .agent-option input:checked { border-color: var(--green); background: var(--green); box-shadow: inset 0 0 0 3px white; }
+    .person-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; font-size: 11px; font-weight: 780; flex: 0 0 31px; }
+    .person-copy { min-width: 0; }
+    .person-name { display: block; font-size: 11px; font-weight: 700; line-height: 1.3; }
+    .person-role { display: block; margin-top: 2px; color: #9aa198; font-size: 10px; }
+    .tip { display: flex; gap: 9px; margin-top: 12px; padding: 10px; border-radius: 10px; background: #f4f7f2; color: #758077; font-size: 10px; line-height: 1.5; }
+    .tip svg { width: 14px; height: 14px; flex: 0 0 14px; color: #6c9279; margin-top: 1px; }
+    .button-primary { width: 100%; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; background: var(--green); color: white; font-size: 12px; font-weight: 700; box-shadow: 0 5px 12px rgba(49, 92, 72, .16); transition: .18s ease; }
+    .button-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .button-primary:disabled { opacity: .65; cursor: wait; transform: none; }
+    .button-primary svg { width: 15px; height: 15px; }
+    .new-session { width: 100%; border: 0; padding: 11px 0 0; background: none; color: #929b92; font-size: 10px; }
+    .new-session:hover { color: #4d6555; }
+
+    .conversation { min-height: 673px; display: flex; flex-direction: column; overflow: hidden; }
+    .conversation-head { display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 14px 20px; border-bottom: 1px solid #edf0eb; }
+    .discussion-title { margin: 0; font-size: 13px; font-weight: 730; }
+    .thread-caption { display: flex; align-items: center; gap: 7px; margin-top: 3px; color: #969f96; font-size: 10px; }
+    .thread-caption .status-dot { width: 6px; height: 6px; }
+    .round-label { padding: 5px 8px; border: 1px solid #e9ece7; border-radius: 7px; color: #8a938a; font-size: 10px; white-space: nowrap; }
+    .thread { display: flex; flex: 1; flex-direction: column; gap: 18px; padding: 19px 20px 12px; overflow-y: auto; max-height: 475px; scroll-behavior: smooth; }
+    .day-divider { display: flex; align-items: center; gap: 10px; color: #a8afa7; font-size: 9px; letter-spacing: .08em; white-space: nowrap; }
+    .day-divider::before, .day-divider::after { content: ""; height: 1px; width: 100%; background: #f0f2ed; }
+    .message { display: flex; gap: 10px; align-items: flex-start; animation: rise .28s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .message.user { flex-direction: row-reverse; }
+    .message-avatar { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 30px; border-radius: 10px; font-size: 11px; font-weight: 770; }
+    .message-body { min-width: 0; max-width: min(85%, 610px); }
+    .message.user .message-body { display: flex; align-items: flex-end; flex-direction: column; }
+    .message-meta { display: flex; align-items: center; gap: 7px; margin: 1px 0 5px; color: #9aa199; font-size: 9px; }
+    .message-meta strong { color: #606a61; font-size: 10px; font-weight: 730; }
+    .message.user .message-meta { flex-direction: row-reverse; }
+    .message-bubble { padding: 10px 12px; border: 1px solid #edf0eb; border-radius: 2px 11px 11px 11px; background: #fbfcfa; color: #475149; font-size: 11px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message.user .message-bubble { border-color: #dfeae0; border-radius: 11px 2px 11px 11px; background: #edf5ee; color: #345240; }
+    .agent-tag { padding: 2px 6px; border-radius: 99px; background: #f1f3ef; color: #889188; font-size: 8px; }
+    .typing { display: flex; align-items: center; gap: 4px; padding: 12px 13px; width: 55px; border: 1px solid #edf0eb; border-radius: 2px 10px 10px 10px; background: #fbfcfa; }
+    .typing span { width: 5px; height: 5px; border-radius: 50%; background: #96aa98; animation: bounce 1s ease-in-out infinite; }
+    .typing span:nth-child(2) { animation-delay: .12s; }.typing span:nth-child(3) { animation-delay: .24s; }
+    @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .55; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .empty-state { padding: 32px 10px; text-align: center; color: #929c93; font-size: 12px; }
+    .composer-wrap { margin-top: auto; padding: 12px 16px 15px; border-top: 1px solid #edf0eb; background: #fdfefc; }
+    .composer { display: flex; gap: 10px; align-items: flex-end; padding: 9px 9px 9px 12px; border: 1px solid #e5e9e2; border-radius: 11px; background: white; transition: .18s ease; }
+    .composer:focus-within { border-color: #afc5b2; box-shadow: 0 0 0 3px rgba(81,139,104,.08); }
+    .composer textarea { min-height: 24px; max-height: 95px; flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; line-height: 1.6; }
+    .composer textarea::placeholder { color: #a6ada5; }
+    .send-button { width: 32px; height: 32px; display: grid; place-items: center; flex: 0 0 32px; border: 0; border-radius: 8px; background: var(--green); color: white; transition: .18s ease; }
+    .send-button:hover { background: var(--green-dark); }
+    .send-button:disabled { background: #b7c3b8; cursor: wait; }
+    .send-button svg { width: 15px; height: 15px; }
+    .composer-hint { display: flex; justify-content: space-between; padding: 7px 2px 0; color: #a5aca4; font-size: 9px; }
+
+    .insights { display: flex; flex-direction: column; }
+    .insights .panel-title-row { margin-bottom: 13px; }
+    .insight-card { padding: 12px; border: 1px solid #e9ede6; border-radius: 11px; background: #fcfdfa; }
+    .insight-card + .insight-card { margin-top: 9px; }
+    .insight-label { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: #859087; font-size: 10px; font-weight: 700; }
+    .insight-label svg { width: 14px; height: 14px; color: var(--green); }
+    .insight-card p { margin: 0; color: #515d53; font-size: 10px; line-height: 1.7; }
+    .next-step { margin-top: 16px; padding: 14px 12px; border-radius: 11px; background: #f2f6f1; }
+    .next-step .insight-label { color: #53715b; }
+    .next-step p { margin: 0; color: #526456; font-size: 10px; line-height: 1.7; }
+    .copy-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: auto; padding: 10px; border: 1px solid #e5e9e2; border-radius: 9px; background: white; color: #687369; font-size: 10px; font-weight: 650; transition: .18s ease; }
+    .copy-button:hover { border-color: #bfd0c1; color: var(--green); background: #fbfdfb; }
+    .copy-button svg { width: 13px; height: 13px; }
+    .toast { position: fixed; z-index: 5; right: 24px; bottom: 24px; padding: 11px 15px; border: 1px solid #dce5db; border-radius: 10px; background: #fff; color: #46604d; box-shadow: var(--shadow); font-size: 12px; opacity: 0; transform: translateY(7px); transition: .2s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .settings-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #dce5dc; border-radius: 9px; background: white; color: #49604d; font-size: 11px; font-weight: 700; transition: .18s ease; }
+    .settings-button:hover { border-color: #b7cbb9; background: #f8fbf7; }
+    .settings-button svg { width: 14px; height: 14px; }
+    .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(25, 35, 28, .42); backdrop-filter: blur(3px); }
+    .modal-backdrop[hidden] { display: none; }
+    .settings-modal { width: min(100%, 460px); padding: 24px; border: 1px solid #e5e9e2; border-radius: 16px; background: white; box-shadow: 0 28px 75px rgba(23, 35, 25, .2); }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+    .modal-head h2 { margin: 4px 0 0; font-size: 20px; letter-spacing: -.035em; }
+    .modal-close { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #e9ece7; border-radius: 8px; background: white; color: #7e887e; font-size: 18px; line-height: 1; }
+    .modal-close:hover { background: #f6f8f4; color: var(--ink); }
+    .modal-description { margin: 12px 0 18px; color: #758076; font-size: 12px; line-height: 1.7; }
+    .modal-description strong { color: #526956; }
+    .settings-field { display: block; margin-top: 13px; }
+    .settings-field span { display: block; margin-bottom: 6px; color: #5f6a61; font-size: 11px; font-weight: 700; }
+    .settings-field input { width: 100%; height: 39px; padding: 0 11px; border: 1px solid #e2e8df; border-radius: 9px; background: #fcfdfa; color: var(--ink); font-size: 12px; }
+    .settings-field input::placeholder { color: #a4ada3; }
+    .local-note { display: flex; gap: 8px; margin: 14px 0 15px; padding: 10px; border-radius: 9px; background: #f3f7f2; color: #718074; font-size: 10px; line-height: 1.6; }
+    .local-note svg { width: 14px; height: 14px; flex: 0 0 14px; margin-top: 1px; color: #668b6e; }
+    .settings-feedback { min-height: 18px; margin: 8px 0; color: #a24f43; font-size: 11px; line-height: 1.5; }
+    .settings-feedback.success { color: #477352; }
+    .settings-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .settings-actions .button-primary { width: auto; flex: 1; }
+    .settings-clear { padding: 10px 0; border: 0; background: transparent; color: #8f9890; font-size: 10px; }
+    .settings-clear:hover { color: #9a4d43; }
+    .footnote { display: flex; justify-content: center; gap: 7px; margin-top: 17px; color: #9ba39a; font-size: 10px; }
+    .footnote svg { width: 13px; height: 13px; }
+
+    @media (max-width: 1160px) {
+      .workspace { grid-template-columns: 260px minmax(0, 1fr); }
+      .insights { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: stretch; }
+      .insights .panel-title-row { grid-column: 1 / -1; margin-bottom: 0; }
+      .insight-card + .insight-card { margin-top: 0; }
+      .next-step { margin-top: 0; }
+      .copy-button { align-self: end; grid-column: 1 / -1; max-width: 210px; justify-self: end; }
+    }
+    @media (max-width: 760px) {
+      .topbar { height: 60px; padding: 0 18px; }
+      .brand-sub, .top-link:not(.demo-pill) { display: none; }
+      .page { width: min(100% - 28px, 600px); padding: 25px 0 30px; }
+      .hero { display: block; margin: 13px 0 19px; }
+      .hero h1 { max-width: 450px; }
+      .hero p { max-width: 400px; }
+      .session-meta { display: inline-flex; margin-top: 13px; }
+      .workspace { grid-template-columns: 1fr; gap: 12px; }
+      .setup { padding: 17px; }
+      .agent-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 5px; }
+      .agent-option { padding: 8px 6px; }
+      .tip { margin-top: 7px; }
+      .conversation { min-height: 620px; }
+      .thread { max-height: 420px; padding: 17px 13px 11px; }
+      .conversation-head { padding: 12px 14px; }
+      .composer-wrap { padding: 11px 11px 13px; }
+      .insights { grid-column: auto; grid-template-columns: 1fr; padding: 17px; }
+      .insights .panel-title-row { grid-column: auto; }
+      .copy-button { grid-column: auto; max-width: none; }
+      .message-body { max-width: calc(100% - 40px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="議流首頁">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5h8.2a3 3 0 0 1 3 3v.8M19 16.5h-8.2a3 3 0 0 1-3-3v-.8M15.8 8.3l1.8 3 1.8-3M8.2 15.7l-1.8-3-1.8 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-name">議流<span class="brand-sub">AI ROUNDTABLE</span></span>
+    </a>
+    <div class="top-meta">
+      <span class="top-link" id="connectionStatus"><i class="status-dot"></i>尚未連接模型</span>
+      <button class="settings-button" id="openSettings"><svg viewBox="0 0 20 20" fill="none"><path d="M8.5 3.5h3l.5 1.8 1.3.8 1.8-.4 1.5 2.6-1.2 1.4v1.5l1.2 1.4-1.5 2.6-1.8-.4-1.3.8-.5 1.8h-3L8 15.6l-1.3-.8-1.8.4-1.5-2.6 1.2-1.4V9.7L3.4 8.3l1.5-2.6 1.8.4L8 5.3l.5-1.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="10" cy="10.4" r="2.2" stroke="currentColor" stroke-width="1.2"/></svg><span id="settingsButtonText">連接模型</span></button>
+      <div class="avatar-stack" aria-label="四位 AI 角色"><span style="background:#fff1e8;color:#bd744d">沐</span><span style="background:#eef1fb;color:#6474ad">安</span><span style="background:#eaf5f2;color:#4d8978">N</span><span style="background:#f2edfa;color:#8265a8">A</span></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="eyebrow"><span>工作空間</span><span class="slash">/</span><span>圓桌討論</span></div>
+    <section class="hero">
+      <div>
+        <h1>讓不同觀點，一起把問題想清楚。</h1>
+        <p>設定一個問題，邀請多位 AI 角色輪流交流、補充與整理。</p>
+      </div>
+      <div class="session-meta"><span>目前討論</span><strong id="sessionName">新討論</strong><span class="slash">·</span><span id="participantCount">4 位參與者</span></div>
+    </section>
+
+    <section class="workspace" aria-label="多 AI 討論工作區">
+      <aside class="panel setup">
+        <div class="panel-kicker">01 / SETUP</div>
+        <div class="panel-title-row"><h2 class="panel-title">討論設定</h2><span class="step-badge">建立你的圓桌</span></div>
+        <label class="field-label" for="topic">這次想討論什麼？</label>
+        <textarea id="topic" class="topic-box" placeholder="寫下一個問題、想法或決策……">如何用 AI 減少小團隊的會議準備時間？</textarea>
+        <div class="suggestions" aria-label="快速題目">
+          <button class="suggestion" data-topic="怎麼讓新產品更快找到第一批使用者？">產品成長</button>
+          <button class="suggestion" data-topic="AI 進入日常工作後，哪些決策應該保留給人？">AI 與工作</button>
+          <button class="suggestion" data-topic="如何讓遠端團隊更順暢地分享資訊？">遠端協作</button>
+        </div>
+        <div class="divider"></div>
+        <div class="roster-heading"><span class="field-label">選擇討論夥伴</span><span id="rosterCount">4 位已加入</span></div>
+        <div class="agent-list" id="agentList"></div>
+        <div class="tip"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5a6 6 0 0 0-3.7 10.72c.63.5 1.2 1.15 1.37 1.78h4.66c.18-.63.74-1.28 1.38-1.78A6 6 0 0 0 10 2.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 17h4M8.5 15h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>角色分工不同，讓討論同時包含策略、風險、證據與行動。</span></div>
+        <button class="button-primary" id="startButton"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3.5v13M3.5 10h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>讓 AI 再談一輪</span></button>
+        <button class="new-session" id="newSession">＋ 開始一場新討論</button>
+      </aside>
+
+      <section class="panel conversation" aria-label="討論對話">
+        <div class="conversation-head">
+          <div><h2 class="discussion-title" id="discussionTitle">如何用 AI 減少小團隊的會議準備時間？</h2><div class="thread-caption"><i class="status-dot"></i><span id="threadStatus">討論進行中</span><span>·</span><span id="messageCount">4 則訊息</span></div></div>
+          <span class="round-label" id="roundLabel">第 1 輪</span>
+        </div>
+        <div class="thread" id="thread" aria-live="polite" aria-relevant="additions text"></div>
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea id="messageInput" rows="1" aria-label="傳送訊息給討論室" placeholder="補充你的想法，讓 AI 團隊接著討論……"></textarea>
+            <button class="send-button" id="sendButton" aria-label="傳送"><svg viewBox="0 0 20 20" fill="none"><path d="m3.5 9.8 12.8-5.3-5.3 12.8-1.3-5.9-6.2-1.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9.7 11.4 3.2-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="composer-hint"><span>Enter 傳送 · Shift + Enter 換行</span><span>訊息會交給已加入的角色回應</span></div>
+        </div>
+      </section>
+
+      <aside class="panel insights">
+        <div class="panel-kicker">02 / TAKEAWAYS</div>
+        <div class="panel-title-row"><h2 class="panel-title">討論整理</h2><span class="step-badge">即時更新</span></div>
+        <div class="insight-card"><div class="insight-label"><svg viewBox="0 0 20 20" fill="none"><path d="M4 5.5h12M4 10h8M4 14.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="14.5" r="2" stroke="currentColor" stroke-width="1.5"/></svg>共同方向</div><p id="consensus">先從一場固定週會試跑，讓 AI 協助會前摘要和待決清單。</p></div>
+        <div class="insight-card"><div class="insight-label"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v14M4 7h12M5 7l-3 5h6L5 7ZM15 7l-3 5h6l-3-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>還要留意</div><p id="caution">省下準備時間的同時，也要確認紀錄完整度與會後追問是否改善。</p></div>
+        <div class="next-step"><div class="insight-label"><svg viewBox="0 0 20 20" fill="none"><path d="m5 10 3.3 3.3L15.5 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.3"/></svg>建議下一步</div><p id="nextStep">記錄目前會議準備時間，試跑兩週後再比較差異。</p></div>
+        <button class="copy-button" id="copySummary"><svg viewBox="0 0 20 20" fill="none"><rect x="7" y="7" width="9" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M12 7V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7" stroke="currentColor" stroke-width="1.4"/></svg>複製討論摘要</button>
+      </aside>
+    </section>
+    <div class="footnote"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.7 16 5v4.6c0 3.7-2.6 6.3-6 7.7-3.4-1.4-6-4-6-7.7V5l6-2.3Z" stroke="currentColor" stroke-width="1.3"/><path d="m7.7 10 1.5 1.5 3.2-3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="footerPrivacy">API 金鑰儲存在這台電腦的本機設定中</span></div>
+  </main>
+  <div class="toast" id="toast" role="status">已複製摘要</div>
+  <div class="modal-backdrop" id="settingsBackdrop" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head"><div><div class="panel-kicker">MODEL CONNECTION</div><h2 id="settingsTitle">連接 AI 模型</h2></div><button class="modal-close" id="closeSettings" aria-label="關閉">×</button></div>
+      <p class="modal-description">支援 DeepSeek 等 <strong>OpenAI 相容服務</strong>。填入服務提供的 API 網址、模型名稱和金鑰；預設已填 DeepSeek 設定。</p>
+      <form id="settingsForm">
+        <label class="settings-field"><span>API 網址</span><input id="baseUrlInput" type="url" required value="https://api.deepseek.com/v1" placeholder="https://api.deepseek.com/v1"></label>
+        <label class="settings-field"><span>模型名稱</span><input id="modelInput" type="text" required value="deepseek-chat" placeholder="deepseek-chat"></label>
+        <label class="settings-field"><span>API 金鑰</span><input id="apiKeyInput" type="password" autocomplete="off" placeholder="貼上 API 金鑰；已儲存的金鑰可留白"></label>
+        <div class="local-note"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.7c0 3.7-2.5 6.1-6 7.8-3.5-1.7-6-4.1-6-7.8V5l6-2.5Z" stroke="currentColor" stroke-width="1.3"/><path d="M7.8 10.1 9.3 11.6l3-3.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="keyPrivacyNote">金鑰會儲存在這台電腦，只由本機服務轉送給你選擇的模型服務，不會回傳到網頁。</span></div>
+        <div class="settings-feedback" id="settingsFeedback" role="status"></div>
+        <div class="settings-actions"><button class="settings-clear" type="button" id="clearSettings" hidden>清除已儲存的金鑰</button><button class="button-primary" id="saveSettings" type="submit">儲存並測試連線</button></div>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
